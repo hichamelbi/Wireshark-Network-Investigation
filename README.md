@@ -3,7 +3,7 @@
 
 ![Wireshark](https://img.shields.io/badge/Wireshark-Network%20Analysis-1679A7?style=for-the-badge&logo=wireshark&logoColor=white)
 ![Cybersecurity](https://img.shields.io/badge/Cybersecurity-Digital%20Forensics-2E8B57?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-In%20Progress-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge)
 
 ## 1. Project Overview
 
