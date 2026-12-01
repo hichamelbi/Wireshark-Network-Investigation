@@ -35,22 +35,19 @@ As a cybersecurity analyst, my responsibility is to investigate the captured net
 | Tool | Purpose |
 | --- | --- |
 | Wireshark | Network packet analysis |
-| CyberChef | Data decoding and analysis |
-| VirusTotal | Threat intelligence and IOC verification |
-| MITRE ATT&CK | Mapping adversary techniques |
 | GitHub | Technical documentation |
 
 ## 5. Investigation Methodology
 
-1. Initial PCAP analysis
-2. Protocol hierarchy analysis
-3. Network endpoint identification
-4. Affected workstation identification
-5. DNS traffic investigation
-6. HTTP and TCP traffic analysis
-7. Indicators of compromise extraction
-8. Incident timeline reconstruction
-9. Security recommendations
+1. Initial PCAP inspection.
+2. Identification of the affected workstation.
+3. DNS traffic investigation.
+4. HTTP traffic analysis.
+5. Suspicious file transfer verification.
+6. Potential C2 communication analysis.
+7. Identification of potential IOCs.
+8. Incident timeline reconstruction.
+9. Security recommendations.
 
 ### Network Traffic Analysis
 
@@ -69,11 +66,6 @@ The analysis covers:
 | --- | --- |
 | `dns` | Analyze DNS queries |
 | `http.request` | Identify HTTP requests |
-| `tcp` | Analyze TCP communication |
-| `dhcp` | Identify network devices |
-| `kerberos` | Investigate authentication activity |
-| `tls.handshake.type == 1` | Identify TLS connections |
-
 
 ## 6. DNS Traffic Investigation
 
@@ -136,12 +128,11 @@ The investigation identified 1,168 matching packets, representing 3.0% of the to
 
 ### Key Findings
 
-- Analyzed a network capture containing 39,427 packets.
-- Identified 1,532 DNS packets and suspicious domain requests.
-- Confirmed the successful transfer of a suspicious PowerShell script (1,512 bytes).
-- Identified HTTP requests for TeamViewer-related files.
-- Identified 1,168 packets associated with suspected C2 communication.
-- Observed repeated HTTP requests at intervals of approximately 5.2 seconds.
+- Analyzed a PCAP containing 39,427 packets.
+- Identified two suspicious domains.
+- Confirmed the delivery of a 1,512-byte PowerShell script.
+- Identified requests for TeamViewer-related files.
+- Observed periodic HTTP communication consistent with potential C2 beaconing.
 
 ## 7. Indicators of Compromise (IOCs)
 
@@ -149,11 +140,10 @@ The investigation identified 1,168 matching packets, representing 3.0% of the to
 | --- | --- |
 | Suspicious Domain | authenticatoor[.]org |
 | Suspicious Domain | google-authenticator.burleson-appliance[.]net |
-| External IP Addresses | Redacted |
+| External IP Address | Redacted |
 | Suspicious File | 29842.ps1 |
-| Remote Access Tool | TeamViewer-related file requests |
-| Communication Pattern | Periodic HTTP GET requests |
-| Suspected C2 Activity | Approximately 5.2-second intervals |
+| Suspicious URI | /1517096937 |
+| Behavioral Indicator | Periodic HTTP GET requests |
 
 ## 8. Incident Timeline
 
@@ -203,24 +193,22 @@ Additional endpoint evidence would be required to confirm script execution, pers
 ## 11. Skills Demonstrated
 
 - Network Traffic Analysis
-- Network Security
-- Digital Forensics
+- Network Forensics
 - DNS and HTTP Analysis
 - Wireshark Display Filtering
 - Malware Traffic Analysis
 - IOC Identification
-- C2 Beaconing Detection
-- Incident Investigation
+- Potential C2 Beaconing Detection
 - Incident Timeline Reconstruction
-- Security Risk Assessment
 - Technical Documentation
 
 ## 12. References
 
 - [Malware Traffic Analysis - Investigation Case](https://www.malware-traffic-analysis.net/2025/01/22/index.html)
 - [Wireshark Documentation](https://www.wireshark.org/docs/)
-- [MITRE ATT&CK Framework](https://attack.mitre.org/)
 
 ## Disclaimer
 
-This project is intended for educational and professional development purposes. Findings are based on published training case analyses and are pending independent verification against the original PCAP.
+This project was conducted for educational and professional development purposes using a publicly available PCAP training dataset.
+
+The findings are supported by practical Wireshark analysis and screenshots. Network traffic alone does not confirm malware execution or unauthorized remote control.
