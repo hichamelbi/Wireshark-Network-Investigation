@@ -74,60 +74,145 @@ The analysis covers:
 | `kerberos` | Investigate authentication activity |
 | `tls.handshake.type == 1` | Identify TLS connections |
 
+
+## 6. DNS Traffic Investigation
+
+<img width="1440" height="900" alt="Screenshot 3" src="https://github.com/user-attachments/assets/05ea271b-eb87-4775-a47c-e72b36875114" />
+
+**Display filter:** `dns.qry.name contains "auth"`
+
+The DNS investigation identified eight relevant packets associated with suspicious software-related domain requests.
+
+Two potentially malicious domains were identified:
+
+- `google-authenticator.burleson-appliance[.]net`
+- `authenticatoor[.]org`
+
+The domain names suggest software impersonation and potential typosquatting techniques.
+
+**Display filter:** `http.request`
+
+The investigation identified 655 matching packets, representing 1.7% of the total captured traffic.
+
+<img width="1440" height="900" alt="Screenshot 4" src="https://github.com/user-attachments/assets/535969bf-6d0d-4eb0-b204-c6b4aa30efe0" />
+
+- Suspicious HTTP GET request for a PowerShell script (`29842.ps1`).
+- Requests for TeamViewer-related files.
+- Repeated outbound HTTP requests suggesting potential Command and Control (C2) communication.
+- Suspicious communication over TCP port 80.
+
+These findings indicate potential malware delivery and unauthorized remote-access activity.
+
+**Display filter:** `frame.number == 5071`
+
+<img width="1440" height="900" alt="Screenshot 5" src="https://github.com/user-attachments/assets/86ed126e-abf7-4383-a848-de908f83902e" />
+
+The HTTP response analysis confirmed the successful delivery of a suspicious PowerShell script.
+
+| Property | Finding |
+| --- | --- |
+| Filename | 29842.ps1 |
+| HTTP Status | 200 OK |
+| File Size | 1,512 bytes |
+| Request Frame | 5063 |
+| Response Frame | 5071 |
+| Content | Potentially obfuscated script |
+
+### Command and Control (C2) Investigation
+
+<img width="1440" height="900" alt="Screenshot 6" src="https://github.com/user-attachments/assets/1c5aead8-084a-405f-be56-5a143cc22fe4" />
+
+**Display filter:** `http.request.uri == "/1517096937"`
+
+The investigation identified 1,168 matching packets, representing 3.0% of the total captured traffic.
+
+**Key Findings:**
+
+- Repeated HTTP GET requests to the same external server.
+- Regular communication intervals of approximately 5.2 seconds.
+- HTTP responses containing both 404 Not Found and 200 OK status codes.
+- Communication patterns consistent with potential C2 beaconing.
+
+
 ### Key Findings
 
-- Communication with a suspicious website impersonating legitimate software.
-- Download of a suspicious PowerShell script.
-- File transfers associated with remote-access software.
-- Outbound connections consistent with potential Command and Control (C2) activity.
+- Analyzed a network capture containing 39,427 packets.
+- Identified 1,532 DNS packets and suspicious domain requests.
+- Confirmed the successful transfer of a suspicious PowerShell script (1,512 bytes).
+- Identified HTTP requests for TeamViewer-related files.
+- Identified 1,168 packets associated with suspected C2 communication.
+- Observed repeated HTTP requests at intervals of approximately 5.2 seconds.
 
 ## 7. Indicators of Compromise (IOCs)
 
-| Indicator | Description |
+| Indicator Type | Finding |
 | --- | --- |
-| Suspicious domain | Fake software distribution website |
-| External IP addresses | Potential malicious infrastructure |
-| PowerShell script | Suspicious file download |
-| Remote-access software | Potential unauthorized remote access |
-| Outbound traffic | Suspected C2 communication |
-
-Sensitive network and system identifiers have been omitted from this public report.
+| Suspicious Domain | authenticatoor[.]org |
+| Suspicious Domain | google-authenticator.burleson-appliance[.]net |
+| External IP Addresses | Redacted |
+| Suspicious File | 29842.ps1 |
+| Remote Access Tool | TeamViewer-related file requests |
+| Communication Pattern | Periodic HTTP GET requests |
+| Suspected C2 Activity | Approximately 5.2-second intervals |
 
 ## 8. Incident Timeline
 
-| Phase | Activity |
+The following timeline is based on relative timestamps from the packet capture.
+
+| Time | Observed Activity |
 | --- | --- |
-| Initial Access | Access to a fake software website |
-| Payload Delivery | Suspicious file download |
-| Potential Compromise | Remote-access-related activity |
-| Command and Control | Suspicious outbound communication |
+| 38.19s | DNS request for suspicious software-related domain |
+| 38.86s | DNS request for authenticatoor[.]org |
+| 60.29s | Suspicious HTTP file request |
+| 62.14s | PowerShell script requested |
+| 62.30s | Successful file transfer confirmed (200 OK) |
+| 62.36s | Repeated HTTP communication begins |
+| 124.74s | HTTP request followed by a successful response |
+| 124.99s | Request for TeamViewer-related file |
 
 ## 9. Security Recommendations
 
+### Immediate Response
+
 - Isolate the affected workstation.
 - Block confirmed malicious domains and external connections.
-- Investigate suspicious PowerShell activity.
+- Preserve forensic evidence.
+- Investigate suspicious PowerShell execution.
 - Perform a full endpoint security scan.
+
+### Preventive Measures
+
 - Implement DNS filtering and endpoint protection.
-- Monitor network traffic using SIEM solutions.
-- Restrict unauthorized software downloads.
+- Monitor suspicious network activity using SIEM solutions.
+- Restrict unauthorized software and remote-access tools.
+- Implement application allowlisting.
 - Conduct regular cybersecurity awareness training.
 
 ## 10. Conclusion
 
-The case demonstrates how network traffic analysis can help identify suspicious communication, potential malware infections and indicators of compromise.
+The investigation identified suspicious DNS activity, confirmed the delivery of a suspicious PowerShell script, and revealed communication patterns consistent with potential Command and Control (C2) activity.
 
-Wireshark provides valuable visibility into network activity and supports cybersecurity investigations, threat detection and incident response.
+The combination of these findings indicates a likely malware-related incident.
 
-## 11. Skills Covered
+Wireshark was used to examine network traffic, identify indicators of compromise, reconstruct the incident timeline and develop appropriate security recommendations.
+
+Additional endpoint evidence would be required to confirm script execution, persistence and unauthorized remote access.
+
+**Recommended Incident Severity:** High
+
+## 11. Skills Demonstrated
 
 - Network Traffic Analysis
 - Network Security
 - Digital Forensics
-- Threat Detection
+- DNS and HTTP Analysis
+- Wireshark Display Filtering
 - Malware Traffic Analysis
 - IOC Identification
-- Incident Response
+- C2 Beaconing Detection
+- Incident Investigation
+- Incident Timeline Reconstruction
+- Security Risk Assessment
 - Technical Documentation
 
 ## 12. References
